@@ -60,7 +60,11 @@ func main() {
 		log.Fatal(err)
 	}
 
-	if _, err := parser.AddCommand("deploy", "Prepare an encrypted image for deployment to a specific guest instance", "", &deployOptions{});  err != nil {
+	if _, err := parser.AddCommand("deploy", "Prepare an encrypted image for deployment to a specific guest instance", "", &deployOptions{}); err != nil {
+		log.Fatal(err)
+	}
+
+	if _, err := parser.AddCommand("create-uefi-config", "Create a UEFI config file from virt-fw-vars JSON output", "", &createUefiConfigOptions{}); err != nil {
 		log.Fatal(err)
 	}
 
