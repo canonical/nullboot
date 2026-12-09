@@ -1,5 +1,6 @@
 [Unit]
 Description=Ammend boot loader on successful kernel upgrades for TPM-backed FDE instances
+ConditionPathExists=/boot/efi/EFI/ubuntu/
 
 # Runs after basic system initialization and local filesystems are mounted.
 # This ensures a stable environment before proceeding to higher-level services.

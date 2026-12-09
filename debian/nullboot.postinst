@@ -1,7 +1,12 @@
 #!/bin/sh
 set -e
+# Earlier versions enabled the unit with "systemctl enable" while it was installed
+# in /etc/systemd/system. Remove that link, so that it is recreated for the new location.
+if [ "$1" = "configure" ] && dpkg --compare-versions "$2" lt-nl "0.6.1-0ubuntu2~"; then
+    rm -f /etc/systemd/system/multi-user.target.wants/nullboot-fallback.service
+fi
+
 if [ "$1" = "configure" ] && [ -e "/boot/efi/EFI/ubuntu/" ]; then
-    systemctl enable nullboot-fallback.service
     nullbootctl
 fi
 if [ "$1" = "triggered" ] && [ -e "/boot/efi/EFI/ubuntu/" ]; then
