@@ -1,3 +1,21 @@
+nullboot (0.6.1-0ubuntu2) tenacious; urgency=medium
+
+  * Add a man page for nullbootctl.
+  * Install nullboot-fallback.service with dh_installsystemd, to
+    /usr/lib/systemd/system instead of /etc/systemd/system. This fixes the
+    lintian error systemd-service-in-odd-location, and the unit is no longer
+    executable.
+    - d/rules: Run dh_installsystemd with --no-start, and drop the copy.
+    - d/nullboot.nullboot-fallback.service: Add ConditionPathExists, which
+      replaces the check in postinst before enabling the unit.
+    - d/nullboot.postinst: Stop calling systemctl enable, and remove the
+      enable link that earlier versions created in /etc/systemd/system.
+    - d/nullboot.maintscript: Remove the old conffile on upgrade.
+  * d/control: Drop XB-Important, which lintian does not know. Protected: yes
+    already makes apt warn and dpkg refuse to remove the package.
+
+ -- Dmitrii Kuvaiskii <dmitrii.kuvaiskii@canonical.com>  Wed, 09 Dec 2026 09:54:23 +0500
+
 nullboot (0.6.1-0ubuntu1) tenacious; urgency=medium
 
   [ Gerald Yang ]
