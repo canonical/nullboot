@@ -1,3 +1,11 @@
+nullboot (0.6.1-0ubuntu0.26.10.1) stonking; urgency=medium
+
+  * New upstream release 0.6.1, which only adds one fix to 0.6.0:
+    - Pin goroutine to OS thread when reading the primary key
+      (LP: #2167545)
+
+ -- Dmitrii Kuvaiskii <dmitrii.kuvaiskii@canonical.com>  Wed, 09 Dec 2026 16:42:38 +0500
+
 nullboot (0.6.0-0ubuntu1) stonking; urgency=medium
 
   [ dependabot[bot] ]
