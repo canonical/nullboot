@@ -1,3 +1,9 @@
+nullboot (0.5.3-0ubuntu2) resolute; urgency=medium
+
+  * No-change mass rebuild for Ubuntu 26.04 (LP: #2132257)
+
+ -- Sebastien Bacher <seb128@debian.org>  Sat, 06 Dec 2025 11:39:36 +0100
+
 nullboot (0.5.3-0ubuntu1) plucky; urgency=medium
 
   [ Julian Andres Klode ]
