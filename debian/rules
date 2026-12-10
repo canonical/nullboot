@@ -32,4 +32,4 @@ override_dh_installsystemd:
 override_dh_auto_install:
 	mkdir -p debian/nullboot/usr/lib/nullboot/shim
 	cp $(SHIM_DIR)/shim*.signed $(SHIM_DIR)/fb*.efi $(SHIM_DIR)/mm*.efi debian/nullboot/usr/lib/nullboot/shim
-	dh_auto_install -- --no-source
+	dh_auto_install --destdir=debian/nullboot -- --no-source

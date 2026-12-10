@@ -4,7 +4,7 @@ Uploaders: Julian Andres Klode <juliank@ubuntu.com>
 Section: golang
 Testsuite: autopkgtest-pkg-go
 Priority: optional
-Build-Depends: debhelper-compat (= 11),
+Build-Depends: debhelper-compat (= 14),
                dh-golang,
                golang-go (>= 2:1.22),
                shim-signed (= 1.59+15.8-0ubuntu2) | nullboot
