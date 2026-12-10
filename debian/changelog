@@ -1,3 +1,11 @@
+nullboot (0.5.4-0ubuntu0.26.04.1) resolute; urgency=medium
+
+  * New upstream release 0.5.4, which only adds one fix to 0.5.3:
+    - Pin goroutine to OS thread when reading the primary key
+      (LP: #2167545)
+
+ -- Dmitrii Kuvaiskii <dmitrii.kuvaiskii@canonical.com>  Thu, 10 Dec 2026 10:35:53 +0500
+
 nullboot (0.5.3-0ubuntu2) resolute; urgency=medium
 
   * No-change mass rebuild for Ubuntu 26.04 (LP: #2132257)
