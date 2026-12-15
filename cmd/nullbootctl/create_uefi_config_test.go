@@ -16,6 +16,28 @@ import (
 	efi "github.com/canonical/go-efilib"
 )
 
+var testVirtFwVarSpecs = []struct {
+	name string
+	guid efi.GUID
+	raw  []byte
+}{
+	{"PK", efi.GlobalVariable, []byte{0x01, 0x02}},
+	{"KEK", efi.GlobalVariable, []byte{0x03, 0x04}},
+	{"db", efi.ImageSecurityDatabaseGuid, []byte{0x05, 0x06}},
+	{"dbx", efi.ImageSecurityDatabaseGuid, []byte{0x07, 0x08}},
+}
+
+// Expected JSON output for testVirtFwVarSpecs. encoding/json
+// base64-encodes []byte fields (0x0102 -> "AQI=", and so on).
+const expectedTestUEFIConfig = `{
+  "PK": "AQI=",
+  "KEK": "AwQ=",
+  "db": "BQY=",
+  "dbx": "Bwg=",
+  "omitsReadyToBootEvent": false
+}
+`
+
 func writeTestVirtFwVarsFile(t *testing.T, dir string) string {
 	t.Helper()
 
@@ -30,28 +52,13 @@ func writeTestVirtFwVarsFile(t *testing.T, dir string) string {
 		Variables []virtFwVar `json:"variables"`
 	}
 
-	testdataDir := filepath.Join("..", "..", "internal", "efienv", "testdata")
-	specs := []struct {
-		name string
-		guid efi.GUID
-	}{
-		{"PK", efi.GlobalVariable},
-		{"KEK", efi.GlobalVariable},
-		{"db", efi.ImageSecurityDatabaseGuid},
-		{"dbx", efi.ImageSecurityDatabaseGuid},
-	}
-
 	store := virtFwVarsStore{Version: 2}
-	for _, s := range specs {
-		raw, err := os.ReadFile(filepath.Join(testdataDir, s.name))
-		if err != nil {
-			t.Fatalf("failed to read testdata %s: %v", s.name, err)
-		}
+	for _, s := range testVirtFwVarSpecs {
 		store.Variables = append(store.Variables, virtFwVar{
 			Name: s.name,
 			GUID: s.guid.String(),
 			Attr: 39,
-			Data: hex.EncodeToString(raw),
+			Data: hex.EncodeToString(s.raw),
 		})
 	}
 
@@ -85,13 +92,8 @@ func TestCreateUefiConfigExecute(t *testing.T) {
 		t.Fatalf("failed to read output file: %v", err)
 	}
 
-	expected, err := os.ReadFile(filepath.Join("..", "..", "internal", "efienv", "testdata", "uefi.json"))
-	if err != nil {
-		t.Fatalf("failed to read expected uefi.json: %v", err)
-	}
-
-	if !bytes.Equal(got, expected) {
-		t.Fatalf("output mismatch:\ngot:\n%s\nexpected:\n%s", got, expected)
+	if string(got) != expectedTestUEFIConfig {
+		t.Fatalf("output mismatch:\ngot:\n%s\nexpected:\n%s", got, expectedTestUEFIConfig)
 	}
 }
 
@@ -117,12 +119,9 @@ func TestCreateUefiConfigOverwritesExistingFile(t *testing.T) {
 	if err != nil {
 		t.Fatalf("failed to read output file: %v", err)
 	}
-	expected, err := os.ReadFile(filepath.Join("..", "..", "internal", "efienv", "testdata", "uefi.json"))
-	if err != nil {
-		t.Fatalf("failed to read expected uefi.json: %v", err)
-	}
-	if !bytes.Equal(got, expected) {
-		t.Fatalf("overwritten output does not match expected uefi.json")
+
+	if string(got) != expectedTestUEFIConfig {
+		t.Fatalf("overwritten output mismatch:\ngot:\n%s\nexpected:\n%s", got, expectedTestUEFIConfig)
 	}
 }
 
