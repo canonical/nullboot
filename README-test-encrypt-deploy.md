@@ -17,7 +17,6 @@ Prerequisites:
 - `tpm2-tools`, client library used to communicate with the vTPM
 - `virt-firmware`, provides the virt-fw-vars tool
 - `ovmf` or `ovmf-generic`, for OVMF firmware and variables
-- python3
 - for SSH access into the VM:
 	* a Launchpad account
 	* `cloud-image-utils`
@@ -39,30 +38,6 @@ ln -s livecd.ubuntu-cpc.azure.fde.vhd input.vhd
 Ensure the kernel module `nbd` is installed:
 ```bash
 sudo modprobe nbd
-```
-
-
-## Make a script to convert UEFI variables
-```bash
-cat << EOF > convert-to-uefi-config
-# This script basically converts:
-#     { "version": 2, "variables": [ { "name": "PK", "data": "a159c0a5e494a74a87b5ab155c..." },... ] }
-# to: { "PK": "oVnApeSUp0qHtasVXCvwcm...",...}
-# Input: vars.json
-# Output: uefi-config.json
-import base64
-import json
-
-with open("vars.json") as f:
-    variables = {v["name"]: v for v in json.load(f)["variables"]}
-
-config = {
-    name: base64.b64encode(bytes.fromhex(variables[name]["data"])).decode("ascii")
-    for name in ("PK", "KEK", "db", "dbx")
-}
-with open("uefi-config.json", "w") as f:
-    json.dump(config, f, indent=2)
-EOF
 ```
 
 ## Prepare `OVMF_VARS_4M.ms.fd`
@@ -88,10 +63,10 @@ timeout 3 qemu-system-x86_64 -cpu host \
                    -drive if=pflash,format=raw,file=OVMF_VARS_4M.ms.fd
 ```
 
-Get the UEFI variables to the appropriate format: 
+Get the UEFI variables to the appropriate format:
 ```bash
 virt-fw-vars -i OVMF_VARS_4M.ms.fd --output-json vars.json
-python3 convert-to-uefi-config
+nullbootctl create-uefi-config -i vars.json -o uefi-config.json
 ```
 
 ## Setup swtpm

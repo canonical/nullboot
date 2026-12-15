@@ -8,10 +8,11 @@ entries for you.
 
 Usage:
 ```
-1. nullbootctl install      [OPTIONS]
-2. nullbootctl recovery-key [OPTIONS]
-3. nullbootctl encrypt      [OPTIONS]
-4. nullbootctl deploy       [OPTIONS]
+1. nullbootctl install            [OPTIONS]
+2. nullbootctl recovery-key       [OPTIONS]
+3. nullbootctl encrypt            [OPTIONS]
+4. nullbootctl deploy             [OPTIONS]
+5. nullbootctl create-uefi-config [OPTIONS]
 ```
 
 ### nullbootctl install
@@ -161,6 +162,26 @@ Options:
                                             the TCG TPM v2.0 Provisioning Guidance spec
 ```
 
+### nullbootctl create-uefi-config
+
+Convert UEFI Secure Boot variables exported with `virt-fw-vars --output-json`
+into the JSON format expected by `nullbootctl deploy --uefi-config`.
+
+See [README-test-encrypt-deploy.md](README-test-encrypt-deploy.md) for an
+end-to-end example.
+
+See `nullbootctl create-uefi-config --help` for options:
+```
+Usage:
+  nullbootctl create-uefi-config [OPTIONS]
+
+Help Options:
+  -h, --help              Show this help message
+
+Options:
+      -i, --in=<file>     Input JSON file produced by virt-fw-vars --output-json
+      -o, --out=<file>    Output UEFI config JSON file
+```
 
 
 ## Build
