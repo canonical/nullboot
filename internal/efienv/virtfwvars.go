@@ -13,8 +13,12 @@ import (
 	efi "github.com/canonical/go-efilib"
 )
 
+// virtFwVarsSupportedVersion is the value of the "version" field in the JSON
+// produced by `virt-fw-vars --output-json`.
 const virtFwVarsSupportedVersion = 2
 
+// virtFwVar is one variable record in the JSON produced by
+// `virt-fw-vars --output-json`.
 type virtFwVar struct {
 	Name string `json:"name"`
 	GUID string `json:"guid"`
@@ -23,13 +27,16 @@ type virtFwVar struct {
 	Time string `json:"time,omitempty"`
 }
 
+// virtFwVarsStore is the top-level variable store JSON produced by
+// `virt-fw-vars --output-json`.
 type virtFwVarsStore struct {
 	Version   int         `json:"version"`
 	Variables []virtFwVar `json:"variables"`
 }
 
 // NewConfigFromVirtFwVars parses a JSON variable store produced by
-// `virt-fw-vars --output-json` and extracts PK, KEK, db, and dbx into a Config.
+// `virt-fw-vars --output-json` (format version 2) and extracts PK, KEK, db,
+// and dbx into a Config.
 func NewConfigFromVirtFwVars(r io.Reader) (*Config, error) {
 	var store virtFwVarsStore
 	dec := json.NewDecoder(r)
